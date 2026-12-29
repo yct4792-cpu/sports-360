@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>运动 360 · World Sports 360</title>
+<meta name="claude:search" content="A Chinese and English 3D encyclopedia of sports from around the world: moving 3D courts and players, rules, referee calls, compare, timeline, map and quizzes.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1668d6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="运动360">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-lang="both">
+<header id="top"><a class="brand" href="#home">🏅 运动 360</a>
+<div id="langs" role="group" aria-label="Language"><button type="button" data-l="zh">中</button><button type="button" data-l="both">中+EN</button><button type="button" data-l="en">EN</button></div></header>
+<main id="view"><p class="note pad">Loading 加载中…</p></main>
+<nav id="nav"><a href="#home" data-t="home"><i>🏠</i><b><span class="zh">首页</span><span class="en">Home</span></b></a><a href="#list" data-t="list"><i>🏅</i><b><span class="zh">运动</span><span class="en">Sports</span></b></a><a href="#calls" data-t="calls"><i>🚩</i><b><span class="zh">裁判</span><span class="en">Referee</span></b></a><a href="#compare" data-t="compare"><i>⚖️</i><b><span class="zh">比较</span><span class="en">Compare</span></b></a><a href="#time" data-t="time"><i>🗺️</i><b><span class="zh">地图</span><span class="en">Map</span></b></a></nav>
+<div id="modal" hidden><div class="sheet" role="dialog" aria-modal="true"><div class="mh"><h2 id="mtitle"></h2><button type="button" id="mclose" aria-label="Close">✕</button></div><div id="mtabs"></div><div id="mbody"></div></div></div>
+<script src="lib/three.min.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/athlete.js"></script>
+<script src="js/venue.js"></script>
+<script src="js/play.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/land.js"></script>
+<!--sports--><script src="js/s-0common.js"></script>
+<script src="js/s-athletics.js"></script>
+<script src="js/s-bat-b.js"></script>
+<script src="js/s-combat-a.js"></script>
+<script src="js/s-combat-b.js"></script>
+<script src="js/s-field-a.js"></script>
+<script src="js/s-field-b.js"></script>
+<script src="js/s-gym.js"></script>
+<script src="js/s-mind.js"></script>
+<script src="js/s-net-a.js"></script>
+<script src="js/s-net-b.js"></script>
+<script src="js/s-racket-a.js"></script>
+<script src="js/s-snow-a.js"></script>
+<script src="js/s-snow-b.js"></script>
+<script src="js/s-target-a.js"></script>
+<script src="js/s-target-b.js"></script>
+<script src="js/s-trad.js"></script>
+<script src="js/s-water-a.js"></script>
+<script src="js/s-water-b.js"></script>
+<script src="js/s-wheels.js"></script>
+<script src="js/s-wheels2.js"></script>
+<!--/sports--><script src="js/app.js"></script>
+<script>
+(function(){var nav=document.querySelector('nav');if(!nav)return;
+function fix(){nav.style.paddingBottom='';var lift=0;
+nav.querySelectorAll('a,button').forEach(function(l){var b=l.getBoundingClientRect();
+[[b.left+b.width/2,b.top+b.height/2],[b.left+6,b.top+6],[b.right-6,b.top+6]].forEach(function(pt){
+var el=document.elementFromPoint(pt[0],pt[1]);
+if(el&&!nav.contains(el)&&el!==document.body&&el!==document.documentElement){if(el.closest('#modal,#simbox.fs'))return;var o=el.getBoundingClientRect();
+if(o.height<window.innerHeight*0.5){lift=Math.max(lift,window.innerHeight-o.top+8);}}});});
+lift=Math.min(lift,180);if(lift){nav.style.paddingBottom='calc('+lift+'px + env(safe-area-inset-bottom))';}document.body.style.paddingBottom=(nav.offsetHeight+16)+'px';}
+window.addEventListener('load',fix);window.addEventListener('resize',fix);
+[600,1500,3000,6000].forEach(function(t){setTimeout(fix,t);});})();
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|anthropic/i.test(location.hostname)){
+window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+</script>
+</body>
+</html>
